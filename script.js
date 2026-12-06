@@ -1,9 +1,14 @@
 const display = document.querySelector(".display");
 const number = document.querySelectorAll(".digit");
+const operation = document.querySelectorAll(".operator")
+const enter = document.querySelector(".enter")
 
+let firstNumberModified = false
+let operationModified = false
 let firstNumber = 0;
 let operator = "";
 let secondNumber = 0;
+let waitingForSecondNumber = false;
 
 
 function add(a, b) {
@@ -41,13 +46,50 @@ function operate(a, b, c) {
 
 
 // Input numbers into the display
+// First Number: Set the first number when the operator has been pressed 
+// Second Number: Bring the display Text back to zero after the operation has been pressed
 number.forEach((button) => {
     button.addEventListener('click', () => {
         const digit = button.textContent
-        display.textContent = display.textContent === "0"
-            ? digit
-            : display.textContent + digit
-        firstNumber = display.textContent
+
+        if (waitingForSecondNumber) {
+            display.textContent = digit;
+            waitingForSecondNumber = false;
+        } else {
+            display.textContent += digit;
+        }
+
+        if (!firstNumberModified) {
+            firstNumber = display.textContent;
+        } else if (operationModified) {
+            secondNumber = display.textContent;
+        }
     });
 });
+
+// Input the operator 
+operation.forEach((button) => {
+    button.addEventListener('click', () => {
+        if (!firstNumberModified) {
+            firstNumber = display.textContent;
+            operator = button.textContent;
+            operationModified = true;
+            firstNumberModified = true;
+            waitingForSecondNumber = true;
+            display.textContent = "";
+        }
+    })
+})
+
+// Execute calculation
+enter.addEventListener('click', () => {
+    const result = operate(Number(firstNumber), operator, Number(secondNumber));
+    display.textContent = Math.round(result * 100) / 100;
+    firstNumber = display.textContent;
+    firstNumberModified = false;
+    operator = "";
+})
+
+
+
 

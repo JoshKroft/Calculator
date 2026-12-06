@@ -2,6 +2,7 @@ const display = document.querySelector(".display");
 const number = document.querySelectorAll(".digit");
 
 let firstNumber = 0;
+let operator = "";
 let secondNumber = 0;
 
 
@@ -37,13 +38,16 @@ function operate(a, b, c) {
     }   
 }
 
+
+
 // Input numbers into the display
-// number.forEach((button) => {
-//     button.addEventListener('click', () => {
-//         const digit = button.textContent
-//         display.textContent = display.textContent === "0"
-//             ? digit
-//             : display.textContent + digit
-//     });
-// });
+number.forEach((button) => {
+    button.addEventListener('click', () => {
+        const digit = button.textContent
+        display.textContent = display.textContent === "0"
+            ? digit
+            : display.textContent + digit
+        firstNumber = display.textContent
+    });
+});
 

@@ -2,6 +2,7 @@ const display = document.querySelector(".display");
 const number = document.querySelectorAll(".digit");
 const operation = document.querySelectorAll(".operator")
 const enter = document.querySelector(".enter")
+const clear = document.querySelector(".clear")
 
 let firstNumberModified = false
 let operationModified = false
@@ -9,6 +10,7 @@ let firstNumber = 0;
 let operator = "";
 let secondNumber = 0;
 let waitingForSecondNumber = false;
+let resultDisplayed = false;
 
 
 function add(a, b) {
@@ -82,9 +84,9 @@ operation.forEach((button) => {
                 display.textContent = Math.round(result * 100) / 100;
                 firstNumber = display.textContent;
                 firstNumberModified = false;
-                operator = "";
+                waitingForSecondNumber = true;
+                operator = "";   
         }
-        // if user presses another operator after inputting the second number 
     })
 })
 
@@ -96,7 +98,3 @@ enter.addEventListener('click', () => {
     firstNumberModified = false;
     operator = "";
 })
-
-
-
-

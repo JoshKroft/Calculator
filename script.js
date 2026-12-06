@@ -77,7 +77,14 @@ operation.forEach((button) => {
             firstNumberModified = true;
             waitingForSecondNumber = true;
             display.textContent = "";
+        } else if (firstNumberModified && operationModified) {
+            const result = operate(Number(firstNumber), operator, Number(secondNumber));
+                display.textContent = Math.round(result * 100) / 100;
+                firstNumber = display.textContent;
+                firstNumberModified = false;
+                operator = "";
         }
+        // if user presses another operator after inputting the second number 
     })
 })
 

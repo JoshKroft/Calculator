@@ -24,20 +24,16 @@ function divide(a, b) {
 function operate(a, b, c) {
     switch(b) {
         case "+":
-            add(a, c)
-            break;
+            return add(a, c);
         case "-":
-            sub(a, c)
-            break;
+            return sub(a, c);
         case "*":
-            multiply(a, c)
-            break;
+            return multiply(a, c);
         case "/":
-            divide(a, c)
-            break;
+            return divide(a, c);
         default:
             console.log("forgot operator")
-            break;
+            return undefined;
     }   
 }
 

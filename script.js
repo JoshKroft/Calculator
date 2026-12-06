@@ -98,3 +98,15 @@ enter.addEventListener('click', () => {
     firstNumberModified = false;
     operator = "";
 })
+
+// Clear Display and values
+clear.addEventListener('click', () => {
+    display.textContent = "";
+    firstNumberModified = false
+    operationModified = false
+    firstNumber = 0;
+    operator = "";
+    secondNumber = 0;
+    waitingForSecondNumber = false;
+    resultDisplayed = false;
+})

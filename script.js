@@ -12,7 +12,6 @@ let firstNumber = 0;
 let operator = "";
 let secondNumber = 0;
 let waitingForSecondNumber = false;
-let resultDisplayed = false;
 let decimalPlaced = false;
 
 
